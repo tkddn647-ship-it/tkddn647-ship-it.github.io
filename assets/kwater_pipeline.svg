@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="330" viewBox="0 0 1100 330" font-family="Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif">
+<rect width="1100" height="330" fill="#fff"/>
+<text x="30" y="34" font-size="18" font-weight="700" fill="#111">최종 파이프라인 · L4 24GB · 오프라인 · 30분 제한</text>
+<g font-size="13" fill="#111">
+<rect x="30" y="60" width="150" height="230" rx="12" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="105" y="170" text-anchor="middle" font-weight="700" font-size="15">현장 사진</text><text x="105" y="192" text-anchor="middle" fill="#6b7280">1장</text>
+<rect x="215" y="60" width="380" height="110" rx="12" fill="#ecfdf9" stroke="#38d9c0"/>
+<text x="235" y="88" font-weight="700" font-size="15">① 위험 유형 분류 · 코드 11종</text>
+<text x="235" y="112">SigLIP2 + DINOv2 임베딩 → 로지스틱 회귀</text>
+<text x="235" y="132">+ SigLIP2 미세조정 + Qwen3-VL-4B LoRA 분류 머리</text>
+<text x="235" y="152" fill="#0f766e">사고 단위 5-fold로 코드별 임계값 · 사진당 2~3개</text>
+<rect x="215" y="185" width="380" height="105" rx="12" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="235" y="213" font-weight="700" font-size="15">② 문장 생성</text>
+<text x="235" y="237">Qwen3-VL-4B + LoRA → 근거·예방수칙·점수 JSON</text>
+<text x="235" y="257">고른 코드 문장이 없으면 앞부분을 채워 재생성</text>
+<text x="235" y="277" fill="#6b7280">출처는 코드별 인용 빈도 상위 조문</text>
+<rect x="630" y="60" width="250" height="230" rx="12" fill="#fff7ed" stroke="#f2a33a"/>
+<text x="650" y="88" font-weight="700" font-size="15">③ 실행 안정성</text>
+<text x="650" y="114">25분 시간 가드</text>
+<text x="650" y="136">단계마다 결과 덮어쓰기</text>
+<text x="650" y="158">GPU 메모리 부족 시 배치 축소</text>
+<text x="650" y="190" font-weight="700">제출 ZIP CRC 전수 검사</text>
+<text x="650" y="212">손상 빌드 7회 → 제출 전 복구</text>
+<text x="650" y="234">8B int8 직접 양자화</text>
+<text x="650" y="256">가중치 17.5 → 8.8 GB</text>
+<rect x="915" y="60" width="155" height="230" rx="12" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="992" y="165" text-anchor="middle" font-weight="700" font-size="15">JSON 결과</text>
+<text x="992" y="187" text-anchor="middle" fill="#6b7280">Public 53.61</text>
+</g>
+<g stroke="#6b7280" stroke-width="2" fill="none" marker-end="url(#a)">
+<path d="M180 175 H210"/><path d="M405 170 V182"/><path d="M595 175 H625"/><path d="M880 175 H910"/></g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6b7280"/></marker></defs>
+</svg>
